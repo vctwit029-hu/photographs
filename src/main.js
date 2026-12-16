@@ -12,10 +12,15 @@ const photos = [
 const gallery=document.querySelector('#gallery');
 function renderGallery(filter='all'){
  gallery.innerHTML='';
- photos.filter(p=>filter==='all'||p.type===filter).forEach((p,i)=>{
-  const card=document.createElement('article');card.className='photo-card';card.innerHTML=`<div class="photo-wrap"><img src="${p.img}" alt="${p.title}" loading="lazy"><span class="photo-number">0${i+1}</span><span class="photo-arrow">↗</span></div><div class="photo-meta"><span>${p.tag}</span><h3>${p.title}</h3></div>`;
+ const selected=photos.filter(p=>filter==='all'||p.type===filter);
+ selected.forEach((p,i)=>{
+  const card=document.createElement('article');card.className='photo-card scroll-frame';
+  card.innerHTML=`<img class="frame-image" src="${p.img}" alt="${p.title}" loading="${i<2?'eager':'lazy'}"><div class="frame-shade"></div><div class="frame-top"><span>RATNESH SHARMA — PHOTOGRAPHY</span><span>0${i+1} <i>/</i> 0${selected.length}</span></div><div class="frame-caption"><span>${p.tag}</span><h3>${p.title}</h3><p>ONE MOMENT. A LIFETIME OF FEELING.</p></div><span class="frame-scroll">SCROLL TO THE NEXT STORY <b>↓</b></span><span class="frame-index">0${i+1}</span>`;
   gallery.append(card);
  });
+ const cards=[...gallery.querySelectorAll('.scroll-frame')];
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');const img=e.target.querySelector('.frame-image');img.style.transform='scale(1)';}}),{threshold:.45});
+ cards.forEach(card=>io.observe(card));
 }
 renderGallery();
 document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelector('.filter.active')?.classList.remove('active');btn.classList.add('active');renderGallery(btn.dataset.filter)}));
