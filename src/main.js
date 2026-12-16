@@ -37,10 +37,12 @@ function addBox(w, h, d, x, y, z, material) {
 
 function addFrame(photo, i) {
   const z = -5.4 - i * 8.6;
-  const x = photo.side * 2.68;
+  // Mount each photograph directly onto the side wall, not floating in the gallery aisle.
+  const x = photo.side * 3.50;
   const group = new THREE.Group();
   group.position.set(x, 1.05, z);
-  // Angle each framed photograph slightly toward the visitor, so it reads face-on from the gallery path.\n  group.rotation.y = photo.side < 0 ? 0.40 : -0.40;
+  // Turn the frame outward from the wall so its front faces into the gallery.
+  group.rotation.y = photo.side < 0 ? Math.PI / 2 : -Math.PI / 2;
 
   const frameMaterial = new THREE.MeshStandardMaterial({ color: 0xb85d3b, metalness: .38, roughness: .34 });
   const backingMaterial = new THREE.MeshStandardMaterial({ color: 0x24211d, roughness: .62 });
@@ -142,10 +144,11 @@ function init() {
       const nearest = clamp(Math.round(segment), 0, stories.length - 1);
       const story = stories[nearest];
       const selectedFrame = frames[nearest];
-      // Glide into a clear viewing position and aim directly at the selected photograph.
-      const desiredX = story.side * .12;
+      // Move to the centre of the corridor beside the selected wall frame, then turn
+      // the camera squarely toward it. This creates a deliberate "turn and look" moment.
+      const desiredX = story.side < 0 ? -0.15 : 0.15;
       const desiredY = 1.05;
-      const desiredZ = selectedFrame ? selectedFrame.position.z + 6.1 : 1.9 - progress * maxTravel;
+      const desiredZ = selectedFrame ? selectedFrame.position.z + 0.35 : 1.9 - progress * maxTravel;
       camera.position.x += (desiredX - camera.position.x) * .065;
       camera.position.y += (desiredY - camera.position.y) * .065;
       camera.position.z += (desiredZ - camera.position.z) * .065;
