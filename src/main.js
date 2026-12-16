@@ -52,6 +52,7 @@ function update(){
  const rect=gallery.getBoundingClientRect(),total=gallery.offsetHeight-innerHeight;progress=total>0?clamp(-rect.top/total,0,1):0;
  const idx=Math.min(5,Math.round(progress*5));if(idx!==active){active=idx;if(countLabel)countLabel.textContent=String(idx+1).padStart(2,'0');}
  document.querySelectorAll('.story-step').forEach((el,i)=>el.classList.toggle('is-active',i===idx));
+ const galleryVisible=rect.top<innerHeight && rect.bottom>0;document.querySelector('.gallery-counter')?.classList.toggle('is-visible',galleryVisible);
  const page=document.documentElement.scrollHeight-innerHeight;if(progressFill)progressFill.style.transform='scaleX('+(page>0?clamp(scrollY/page,0,1):0)+')';
 }
 addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();init();
