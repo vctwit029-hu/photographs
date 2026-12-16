@@ -93,6 +93,7 @@ if (canvas && !reducedMotion) {
     const loader = new THREE.TextureLoader();
     loader.setCrossOrigin('anonymous');
     const positions = [[-3.2, 1.1, -1.2], [2.9, 0.9, -2], [-2.2, -1.9, -1], [3.5, -1.5, -2.4], [0.2, 2.5, -3.3], [-0.2, -2.9, -3.8]];
+    const frameBackings = [];
     photos.forEach((photo, index) => {
       const [x, y, z] = positions[index];
       const backing = new THREE.Mesh(
@@ -101,6 +102,7 @@ if (canvas && !reducedMotion) {
       );
       backing.position.set(x, y, z);
       group.add(backing);
+      frameBackings.push(backing);
       const plane = new THREE.Mesh(new THREE.PlaneGeometry(1.78, 2.28), new THREE.MeshBasicMaterial({ color: 0x292522 }));
       plane.position.set(x, y, z + 0.061);
       group.add(plane);
@@ -127,10 +129,8 @@ if (canvas && !reducedMotion) {
       const t = clock.getElapsedTime();
       group.rotation.y += (pointerX * 0.045 - group.rotation.y) * 0.018;
       group.rotation.x += (-pointerY * 0.025 - group.rotation.x) * 0.018;
-      group.children.forEach((item, index) => {
-        if (item.isMesh && item.geometry.type === 'BoxGeometry') {
-          item.position.y = positions[index][1] + Math.sin(t * 0.42 + index) * 0.045;
-        }
+      frameBackings.forEach((backing, index) => {
+        backing.position.y = positions[index][1] + Math.sin(t * 0.42 + index) * 0.045;
       });
       renderer.render(scene, camera);
     };
