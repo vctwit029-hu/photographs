@@ -88,7 +88,7 @@ function init() {
     scene = new THREE.Scene();
     scene.background = new THREE.Color('#FAF8F5');
     scene.fog = new THREE.FogExp2('#FAF8F5', .018);
-    camera = new THREE.PerspectiveCamera(43, innerWidth / innerHeight, .1, 120);
+    camera = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, .1, 120);
     camera.position.set(0, .05, 2.1);
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
@@ -146,7 +146,7 @@ function init() {
       const selectedFrame = frames[nearest];
       // Move to the centre of the corridor beside the selected wall frame, then turn
       // the camera squarely toward it. This creates a deliberate "turn and look" moment.
-      const desiredX = story.side < 0 ? -0.15 : 0.15;
+      const desiredX = story.side < 0 ? 1.3 : -1.3;
       const desiredY = 1.05;
       const desiredZ = selectedFrame ? selectedFrame.position.z + 0.35 : 1.9 - progress * maxTravel;
       camera.position.x += (desiredX - camera.position.x) * .065;
