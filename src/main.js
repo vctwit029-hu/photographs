@@ -40,7 +40,7 @@ function addFrame(photo, i) {
   const x = photo.side * 2.68;
   const group = new THREE.Group();
   group.position.set(x, 1.05, z);
-  group.rotation.y = photo.side < 0 ? Math.PI / 2 : -Math.PI / 2;
+  // Angle each framed photograph slightly toward the visitor, so it reads face-on from the gallery path.\n  group.rotation.y = photo.side < 0 ? 0.40 : -0.40;
 
   const frameMaterial = new THREE.MeshStandardMaterial({ color: 0xb85d3b, metalness: .38, roughness: .34 });
   const backingMaterial = new THREE.MeshStandardMaterial({ color: 0x24211d, roughness: .62 });
@@ -141,11 +141,18 @@ function init() {
       const segment = progress * (stories.length - 1);
       const nearest = clamp(Math.round(segment), 0, stories.length - 1);
       const story = stories[nearest];
-      camera.position.x += (Math.sin(segment * .82) * .14 - camera.position.x) * .045;
-      camera.position.y += (.04 + Math.sin(time * .3) * .018 - camera.position.y) * .035;
-      camera.position.z += (1.9 - progress * maxTravel - camera.position.z) * .085;
-      const yaw = story.side * .43 * Math.max(0, 1 - Math.abs(segment - nearest) * .8);
-      camera.lookAt(camera.position.x + Math.sin(yaw), camera.position.y - .02, camera.position.z - Math.cos(yaw));
+      const selectedFrame = frames[nearest];
+      // Glide into a clear viewing position and aim directly at the selected photograph.
+      const desiredX = story.side * .12;
+      const desiredY = 1.05;
+      const desiredZ = selectedFrame ? selectedFrame.position.z + 6.1 : 1.9 - progress * maxTravel;
+      camera.position.x += (desiredX - camera.position.x) * .065;
+      camera.position.y += (desiredY - camera.position.y) * .065;
+      camera.position.z += (desiredZ - camera.position.z) * .065;
+      const targetX = selectedFrame ? selectedFrame.position.x : 0;
+      const targetY = selectedFrame ? selectedFrame.position.y : 1.05;
+      const targetZ = selectedFrame ? selectedFrame.position.z : camera.position.z - 6;
+      camera.lookAt(targetX, targetY, targetZ);
       frames.forEach(frame => {
         const distance = Math.abs(frame.position.z - camera.position.z);
         frame.scale.setScalar(1 + Math.max(0, 1.5 - distance) * .035);
